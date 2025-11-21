@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ringkasan: Google — Info & Layanan</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root{
+      --bg:#f7f8fb; --card:#fff; --text:#0f1724; --muted:#5b6b7a; --accent:#1a73e8;
+    }
+    [data-theme="dark"]{ --bg:#0b1220; --card:#081026; --text:#e6eef8; --muted:#9aa9bd; --accent:#7daaff }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;line-height:1.4;background:var(--bg);color:var(--text)}
+    .container{max-width:980px;margin:32px auto;padding:20px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#66a6ff);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    h1{margin:0;font-size:20px}
+    p.lead{margin:6px 0 0;color:var(--muted)}
+
+    main{margin-top:20px;display:grid;grid-template-columns:1fr 320px;gap:20px}
+    @media (max-width:880px){main{grid-template-columns:1fr}}
+
+    .card{background:var(--card);border-radius:14px;padding:18px;box-shadow:0 6px 20px rgba(2,6,23,0.06)}
+    .feature-list{display:grid;gap:10px;margin-top:12px}
+    .feature{display:flex;gap:12px;align-items:flex-start}
+    .dot{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(0,0,0,0.04),transparent)}
+    .muted{color:var(--muted)}
+
+    .services{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+    .service{padding:10px;border-radius:10px;background:linear-gradient(180deg,rgba(0,0,0,0.02),transparent);text-align:center}
+
+    aside .card{position:sticky;top:20px}
+    .compare{display:flex;flex-direction:column;gap:10px}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:var(--accent);color:white;text-decoration:none;font-weight:600}
+
+    .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .badge{background:rgba(26,115,232,0.12);color:var(--accent);padding:6px 8px;border-radius:999px;font-weight:600;font-size:13px}
+
+    footer{margin-top:24px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* dark mode toggle */
+    .toggle{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid rgba(0,0,0,0.06);padding:6px 8px;border-radius:999px}
+    [data-theme="dark"] .toggle{border-color:rgba(255,255,255,0.06)}
+    .small{font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="container" id="app">
+    <header>
+      <div class="brand">
+        <div class="logo">G</div>
+        <div>
+          <h1>Google — Ringkasan & Layanan</h1>
+          <p class="lead muted">Mesin pencari & ekosistem layanan (Search, Gmail, Maps, Drive, Photos, Translate, YouTube)</p>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="small muted">Mode</div>
+        <button class="toggle" id="themeToggle" aria-pressed="false">🌙 <span id="themeLabel">Dark</span></button>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <div class="card">
+          <h3>Kenapa Google?</h3>
+          <p class="muted">Google masih menjadi mesin pencari paling populer karena kecepatan, relevansi hasil, dan ekosistem yang terintegrasi.</p>
+
+          <div class="feature-list">
+            <div class="feature">
+              <div class="dot">🔎</div>
+              <div>
+                <strong>Search cepat & relevan</strong>
+                <div class="muted small">Algoritma pencarian yang dipakai untuk hasil cepat & relevan (ranking, rich snippets).</div>
+              </div>
+            </div>
+
+            <div class="feature">
+              <div class="dot">🔐</div>
+              <div>
+                <strong>Keamanan & privasi dasar</strong>
+                <div class="muted small">HTTPS, proteksi phishing, dan pengaturan privasi di akun Google.</div>
+              </div>
+            </div>
+
+            <div class="feature">
+              <div class="dot">☁️</div>
+              <div>
+                <strong>Ekosistem layanan</strong>
+                <div class="muted small">Gmail, Drive, Maps, Photos, Translate, YouTube — terintegrasi antar layanan.</div>
+              </div>
+            </div>
+          </div>
+
+          <hr style="margin:16px 0;border:none;border-top:1px solid rgba(0,0,0,0.06)">
+
+          <h4>Layanan populer</h4>
+          <div class="services">
+            <div class="service">Google Search<br><span class="muted small">Pencarian</span></div>
+            <div class="service">Gmail<br><span class="muted small">Email</span></div>
+            <div class="service">Google Maps<br><span class="muted small">Navigasi & lokasi</span></div>
+            <div class="service">YouTube<br><span class="muted small">Video & hiburan</span></div>
+          </div>
+
+          <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn" href="https://www.google.com" target="_blank" rel="noopener">Buka Google</a>
+            <a class="btn" style="background:transparent;color:var(--accent);border:1px solid rgba(0,0,0,0.06)" href="https://myaccount.google.com" target="_blank" rel="noopener">Pengaturan Akun</a>
+          </div>
+        </div>
+
+        <div style="height:18px"></div>
+
+        <div class="card">
+          <h3>FAQ singkat</h3>
+          <div style="margin-top:8px">
+            <strong>Aman atau tidak?</strong>
+            <div class="muted small">Google aman untuk penggunaan umum—namun periksa pengaturan privasi & aktifkan 2FA untuk akun penting.</div>
+          </div>
+
+          <div style="margin-top:8px">
+            <strong>Apakah Google Pixel lebih baik dari Samsung?</strong>
+            <div class="muted small">Tergantung kebutuhan: Pixel unggul di foto & Android murni, Samsung unggul di variasi fitur, layar, dan model harga.</div>
+          </div>
+        </div>
+      </section>
+
+      <aside>
+        <div class="card">
+          <h4>Ringkasan cepat</h4>
+          <div class="meta">
+            <div class="badge">Cepat</div>
+            <div class="badge">Akurat</div>
+            <div class="badge">Terintegrasi</div>
+          </div>
+
+          <div style="margin-top:12px;" class="compare">
+            <div><strong>Rekomendasi singkat</strong></div>
+            <div class="muted small">Gunakan Google Search untuk menelusuri, Gmail untuk komunikasi, dan Drive untuk menyimpan file. Aktifkan 2FA di akun Google.</div>
+
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <a class="btn" href="https://support.google.com" target="_blank" rel="noopener">Pusat Bantuan</a>
+              <a class="btn" style="background:transparent;color:var(--accent);border:1px solid rgba(0,0,0,0.06)" href="https://www.youtube.com" target="_blank" rel="noopener">YouTube</a>
+            </div>
+          </div>
+
+          <hr style="margin:12px 0;border:none;border-top:1px solid rgba(0,0,0,0.06)">
+
+          <div>
+            <strong>Perbandingan singkat: Pixel vs Samsung</strong>
+            <ul class="muted small">
+              <li><strong>Pixel:</strong> Android murni, update cepat, unggul di kamera.</li>
+              <li><strong>Samsung:</strong> Banyak fitur, variasi model, layar & baterai kuat.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <div class="card">
+          <h4>Kontak & Sumber</h4>
+          <div class="muted small">Situs resmi: google.com<br>Support: support.google.com</div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      Dibuat cepat — salin file ini ke <code>google-info.html</code> lalu buka di browser untuk melihat.
+    </footer>
+  </div>
+
+  <script>
+    const app = document.documentElement;
+    const toggle = document.getElementById('themeToggle');
+    const label = document.getElementById('themeLabel');
+
+    // baca preferensi sebelumnya
+    const saved = localStorage.getItem('theme');
+    if(saved === 'dark') { document.documentElement.setAttribute('data-theme','dark'); toggle.setAttribute('aria-pressed','true'); label.textContent='On'; }
+
+    toggle.addEventListener('click', ()=>{
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if(isDark){ document.documentElement.removeAttribute('data-theme'); localStorage.setItem('theme','light'); toggle.setAttribute('aria-pressed','false'); label.textContent='Off'; }
+      else { document.documentElement.setAttribute('data-theme','dark'); localStorage.setItem('theme','dark'); toggle.setAttribute('aria-pressed','true'); label.textContent='On'; }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+    :root{
+  --bg: #f7f8fb;
+  --card: #ffffff;
+  --text: #0f1724;
+  --muted: #5b6b7a;
+  --accent: #1a73e8;
+  --shadow: 0 6px 20px rgba(2,6,23,0.06);
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --container-width: 980px;
+  --max-gap: 20px;
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+[data-theme="dark"]{
+  --bg: #0b1220;
+  --card: #081026;
+  --text: #e6eef8;
+  --muted: #9aa9bd;
+  --accent: #7daaff;
+  --shadow: 0 10px 30px rgba(2,6,23,0.45);
+}
+
+*,
+*::before,
+*::after{ box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.4;
+  -webkit-text-size-adjust: 100%;
+}
+
+.container{
+  max-width: var(--container-width);
+  margin: 32px auto;
+  padding: 20px;
+}
+
+header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand{ display:flex; align-items:center; gap:12px; }
+.logo{
+  width:48px;
+  height:48px;
+  border-radius:12px;
+  background: linear-gradient(135deg,var(--accent), #66a6ff);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color: white;
+  font-weight:700;
+  font-size:20px;
+  box-shadow: 0 6px 18px rgba(26,115,232,0.12), inset 0 -6px 18px rgba(255,255,255,0.02);
+}
+
+h1{ margin:0; font-size:20px; letter-spacing: -0.2px; }
+.lead{ margin:6px 0 0; color: var(--muted); font-size:14px; }
+
+main{
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: var(--max-gap);
+}
+@media (max-width: 880px){ main { grid-template-columns: 1fr; } }
+
+.card{
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(0,0,0,0.03);
+}
+[data-theme="dark"] .card{ border-color: rgba(255,255,255,0.03); }
+
+.feature-list{ display: grid; gap: 12px; margin-top: 12px; }
+.feature{ display:flex; gap:12px; align-items:flex-start; }
+.dot{
+  width:44px;
+  height:44px;
+  border-radius: var(--radius-md);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: linear-gradient(180deg, rgba(0,0,0,0.04), transparent);
+  font-size:18px;
+}
+
+.muted{ color: var(--muted); }
+.small{ font-size:13px; color: var(--muted); }
+
+/* services grid */
+.services{
+  display:grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap:10px;
+  margin-top:12px;
+}
+.service{
+  padding:10px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.02), transparent);
+  text-align:center;
+  font-weight:600;
+  font-size:14px;
+}
+
+/* aside */
+aside .card{ position: sticky; top: 20px; }
+
+/* buttons */
+.btn{
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(26,115,232,0.12);
+}
+.btn[style*="background:transparent"]{
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid rgba(0,0,0,0.06);
+}
+[data-theme="dark"] .btn[style*="background:transparent"]{ border-color: rgba(255,255,255,0.06); }
+
+/* badges / meta */
+.meta{ display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+.badge{
+  background: rgba(26,115,232,0.12);
+  color: var(--accent);
+  padding: 6px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* separators & utilities */
+hr{ border: none; border-top: 1px solid rgba(0,0,0,0.06); margin: 16px 0; }
+[data-theme="dark"] hr{ border-top-color: rgba(255,255,255,0.04); }
+
+.compare{ display:flex; flex-direction:column; gap:10px; margin-top:12px; }
+ul { margin:8px 0 0 18px; color: var(--muted); font-size:13px; }
+footer{ margin-top:24px; text-align:center; color:var(--muted); font-size:13px; }
+
+/* theme toggle */
+.toggle{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background: transparent;
+  border: 1px solid rgba(0,0,0,0.06);
+  padding: 6px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+[data-theme="dark"] .toggle{ border-color: rgba(255,255,255,0.06); }
+
+.toggle:focus{ outline: 2px solid rgba(26,115,232,0.15); outline-offset: 2px; }
+
+/* responsiveness tweaks */
+@media (max-width:520px){
+  .logo{ width:40px; height:40px; font-size:18px; border-radius:10px; }
+  .container{ padding:14px; margin:18px auto; }
+  .services{ grid-template-columns: 1fr; }
+  .btn{ padding:9px 12px; font-size:14px; }
+}
